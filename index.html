@@ -3,175 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Tv3n41k // VOID DODGE & CHAT</title>
+<title>Tv3n41k // VOID DODGE</title>
 <style>
 :root{--n:#b429ff;--r:#ff0055;--c:#00e5ff;--y:#ffd700}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{
   background:#06020b;color:#e8c7ff;font-family:monospace;
-  min-height:100vh;display:flex;justify-content:center;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
   padding:16px;overflow-x:hidden
 }
-.wrap{
-  width:100%;max-width:1120px;display:grid;
-  grid-template-columns:1.6fr 1fr;gap:18px;align-items:start
+.main{
+  width:100%;max-width:940px;display:flex;flex-direction:column;gap:14px;
+  transition:transform .05s
 }
-.game-col,.side-col{display:flex;flex-direction:column;gap:14px}
-.panel{
-  border:2px solid var(--n);border-radius:12px;background:#11041f;
-  padding:14px 16px;box-shadow:0 0 20px rgba(180,41,255,.2)
+.main.crash{
+  transform:skewX(-4deg) translate(5px,-3px);
+  filter:contrast(1.6) hue-rotate(85deg) saturate(1.8);
+  box-shadow:-8px 0 30px var(--r),8px 0 30px var(--c)
+}
+.top-row{display:grid;grid-template-columns:600px 1fr;gap:14px;align-items:stretch}
+.box{
+  border:1.5px solid var(--n);border-radius:10px;background:#0e031a;
+  padding:12px 14px;box-shadow:0 0 18px rgba(180,41,255,.15)
 }
 .hud{
   display:flex;justify-content:space-between;align-items:center;
-  font-size:15px;border-radius:12px 12px 0 0;border-bottom:none
+  font-size:14px;border-radius:10px 10px 0 0;border-bottom:none
 }
-.hud b{color:#fff;text-shadow:0 0 10px var(--n)}
+.hud b{color:#fff}
 canvas{
-  width:100%;height:440px;background:#090212;border:2px solid var(--n);
+  width:100%;height:380px;background:#080110;border:1.5px solid var(--n);
   display:block;cursor:crosshair;touch-action:none;user-select:none
 }
 .bar{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;border-radius:0 0 12px 12px;border-top:none;font-size:13px
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  border-radius:0 0 10px 10px;border-top:none;font-size:12px
 }
 .btn{
-  background:var(--n);color:#fff;border:none;padding:9px 16px;
-  border-radius:8px;font-family:inherit;font-weight:bold;cursor:pointer;
-  font-size:13px;box-shadow:0 0 12px rgba(180,41,255,.45);transition:.15s
+  background:var(--n);color:#fff;border:none;padding:7px 14px;
+  border-radius:6px;font-family:inherit;font-weight:bold;cursor:pointer;
+  font-size:12px;transition:.15s
 }
 .btn:hover:not(:disabled){background:#d17aff;color:#000}
 .btn:disabled{opacity:.35;cursor:not-allowed}
-.sec-h{
-  font-size:14px;color:#fff;border-bottom:1px dashed #581285;
-  padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between
+.chat-col{display:flex;flex-direction:column;height:100%}
+.hd{
+  font-size:13px;color:#fff;border-bottom:1px dashed #4a0e73;
+  padding-bottom:7px;margin-bottom:8px;display:flex;justify-content:space-between
 }
-.nick-row{display:flex;gap:8px;margin-bottom:10px}
-.inp{
-  flex:1;background:#07020d;border:1px solid var(--n);color:#fff;
-  padding:8px 10px;border-radius:8px;font-family:inherit;font-size:13px;outline:none
+.cbox{
+  flex:1;min-height:260px;max-height:330px;overflow-y:auto;
+  background:#07010d;border:1px solid #350954;border-radius:6px;
+  padding:8px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px
 }
-.lb-list{list-style:none;display:flex;flex-direction:column;gap:6px;max-height:170px;overflow-y:auto}
-.lb-item{
-  display:flex;justify-content:space-between;padding:6px 10px;
-  background:#090212;border-radius:6px;font-size:13px;border-left:3px solid var(--n)
-}
-.lb-item.top1{border-left-color:var(--y);color:#fff;font-weight:bold}
-.chat-box{
-  height:210px;overflow-y:auto;background:#07020d;border:1px solid #3c0c5c;
-  border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px
-}
-.msg{font-size:13px;line-height:1.4;word-break:break-word}
+.msg{font-size:12px;line-height:1.35;word-break:break-word}
 .msg b{color:#d17aff}
-.msg i{font-size:10px;color:#7a4b9e;margin-left:6px}
+.msg i{font-size:10px;color:#6e3f91;margin-left:5px}
+.row{display:flex;gap:6px}
+.inp{
+  flex:1;min-width:0;background:#07010d;border:1px solid var(--n);
+  color:#fff;padding:7px 9px;border-radius:6px;font-family:inherit;font-size:12px;outline:none
+}
+.lb-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:8px;list-style:none
+}
+.lb-i{
+  display:flex;justify-content:space-between;padding:7px 10px;
+  background:#080110;border-radius:6px;font-size:12px;border-left:3px solid var(--n)
+}
+.lb-i.t1{border-left-color:var(--y);color:#fff;font-weight:bold}
 .ov{
   position:fixed;inset:0;background:rgba(6,2,11,.92);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:14px;text-align:center;padding:20px;z-index:10
+  gap:12px;text-align:center;padding:20px;z-index:10
 }
-.ov h1{font-size:32px;color:#fff;text-shadow:0 0 20px var(--n)}
-.ov p{color:#d7a8ff;max-width:420px;line-height:1.5;font-size:14px}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}canvas{height:380px}}
+.ov h2{font-size:26px;color:#fff;text-shadow:0 0 14px var(--n)}
+.ov p{color:#cfa3f5;max-width:380px;font-size:13px;line-height:1.4}
+@media(max-width:880px){.top-row{grid-template-columns:1fr}canvas{height:340px}.cbox{max-height:200px;min-height:160px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="game-col">
+<div class="main" id="main">
+  <div class="top-row">
     <div>
-      <div class="panel hud">
+      <div class="box hud">
         <span>ОЧКИ: <b id="sc">0</b></span>
         <span>ВРЕМЯ: <b id="tm">0.0с</b></span>
-        <span>ЛИЧНЫЙ: <b id="bs">0</b></span>
+        <span>РЕКОРД: <b id="bs">0</b></span>
       </div>
-      <canvas id="cv" width="720" height="440"></canvas>
-      <div class="panel bar">
-        <span>Мышь / Палец / WASD</span>
+      <canvas id="cv" width="600" height="380"></canvas>
+      <div class="box bar">
+        <span>WASD / Мышь / Тач</span>
         <button class="btn" id="blk" onclick="doBlink()">⚡ BLINK [SPACE]</button>
       </div>
     </div>
-  </div>
 
-  <div class="side-col">
-    <div class="panel">
-      <div class="sec-h"><span>🏆 ТОП ИГРОКОВ</span><span id="db-st">LIVE</span></div>
-      <div class="nick-row">
-        <input class="inp" id="pname" maxlength="16" placeholder="Твой ник">
-        <button class="btn" onclick="saveNick()">OK</button>
-      </div>
-      <ul class="lb-list" id="lb"><li class="lb-item">Загрузка рекордов...</li></ul>
-    </div>
-
-    <div class="panel">
-      <div class="sec-h"><span>💬 ЧАТ СКВАДА</span><span>ONLINE</span></div>
-      <div class="chat-box" id="cbox"></div>
-      <form class="nick-row" style="margin:0" onsubmit="sendMsg(event)">
-        <input class="inp" id="cinp" maxlength="120" placeholder="Написать в чат...">
+    <div class="box chat-col">
+      <div class="hd"><span>ЧАТ</span><span id="nick-lbl">...</span></div>
+      <div class="cbox" id="cbox"></div>
+      <form class="row" onsubmit="sendMsg(event)">
+        <input class="inp" id="cinp" maxlength="100" placeholder="Сообщение...">
         <button class="btn" type="submit">➤</button>
       </form>
     </div>
   </div>
+
+  <div class="box">
+    <div class="hd">
+      <span>ТАБЛИЦА ЛИДЕРОВ</span>
+      <div class="row">
+        <input class="inp" id="pname" maxlength="15" placeholder="Сменить ник" style="padding:3px 7px;width:130px">
+        <button class="btn" onclick="saveNick()" style="padding:3px 9px">OK</button>
+      </div>
+    </div>
+    <ul class="lb-grid" id="lb"><li class="lb-i">Загрузка...</li></ul>
+  </div>
 </div>
 
 <div class="ov" id="reg-ov" style="display:none;z-index:15">
-  <h1>ВХОД В СКВАД</h1>
-  <p>Введи свой игровой ник, чтобы попасть в общую таблицу рекордов и чат:</p>
-  <form onsubmit="regUser(event)" style="display:flex;gap:10px;width:100%;max-width:340px">
-    <input class="inp" id="reg-inp" maxlength="16" placeholder="Напр. ZXCИльюхаZXC" required style="font-size:15px;padding:12px">
-    <button class="btn" type="submit" style="padding:12px 20px">ВОЙТИ</button>
+  <h2>ВВЕДИ НИК</h2>
+  <p>Чтобы попасть в таблицу лидеров и чат:</p>
+  <form onsubmit="regUser(event)" class="row" style="width:100%;max-width:300px">
+    <input class="inp" id="reg-inp" maxlength="15" placeholder="Твой ник" required style="padding:10px;font-size:14px">
+    <button class="btn" type="submit" style="padding:10px 16px">ВОЙТИ</button>
   </form>
 </div>
 
 <div class="ov" id="ov">
-  <h1 id="ot">VOID SKILLSHOT DODGE</h1>
-  <p id="od">Уворачивайся от хуков и санстрайков, бей рекорды друзей в общей таблице!</p>
-  <button class="btn" onclick="start()">▶ ИГРАТЬ</button>
+  <h2 id="ot">VOID DODGE</h2>
+  <p id="od">Уворачивайся от хуков и санстрайков. Собирай руны (+50).</p>
+  <button class="btn" onclick="start()" style="padding:10px 22px;font-size:14px">▶ СТАРТ</button>
 </div>
 <script>
-const SB_URL = atob('aHR0cHM6Ly9oa2FvdHlreGNob3h6dGt0eXNoY2cuc3VwYWJhc2UuY28=');
-const SB_KEY = 'sb_publishable_dDOvUwNAFUhE0vzmM7deew_daVpP11h';
+const SB_URL=atob('aHR0cHM6Ly9oa2FvdHlreGNob3h6dGt0eXNoY2cuc3VwYWJhc2UuY28=');
+const SB_KEY='sb_publishable_dDOvUwNAFUhE0vzmM7deew_daVpP11h';
+const hdr=()=>({'apikey':SB_KEY,'Content-Type':'application/json'});
 
-const cv=document.getElementById('cv'),cx=cv.getContext('2d');
-let run=0,t0=0,score=0,best=+(localStorage.getItem('d2_dodge')||0);
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),mn=document.getElementById('main');
+let run=0,t0=0,score=0,best=+(localStorage.getItem('d2_dodge')||0),waitMove=0;
 document.getElementById('bs').innerText=best;
 let nick=localStorage.getItem('d2_nick')||'';
 
-if(!nick){
-  document.getElementById('reg-ov').style.display='flex';
-}else{
+function updNickUI(){
   document.getElementById('pname').value=nick;
+  document.getElementById('nick-lbl').innerText=nick||'ГОСТЬ';
 }
+if(!nick)document.getElementById('reg-ov').style.display='flex';
+else updNickUI();
 
 function regUser(e){
   e.preventDefault();
   const v=document.getElementById('reg-inp').value.trim();
   if(!v)return;
-  nick=v;localStorage.setItem('d2_nick',nick);
-  document.getElementById('pname').value=nick;
-  document.getElementById('reg-ov').style.display='none';
-  loadData();
+  nick=v;localStorage.setItem('d2_nick',nick);updNickUI();
+  document.getElementById('reg-ov').style.display='none';loadData();
 }
-
 function saveNick(){
   const v=document.getElementById('pname').value.trim();
-  if(v){nick=v;localStorage.setItem('d2_nick',nick);loadData()}
+  if(v){nick=v;localStorage.setItem('d2_nick',nick);updNickUI();loadData()}
 }
-function getNick(){return nick||'Player'}
-
-const hdr=()=>({'apikey':SB_KEY,'Content-Type':'application/json'});
-
 
 async function pushScore(sc,sec){
+  if(!nick)return;
   try{
-    const n=getNick();
-    const r=await fetch(`${SB_URL}/rest/v1/scores?name=eq.${encodeURIComponent(n)}`,{headers:hdr()});
+    const r=await fetch(`${SB_URL}/rest/v1/scores?name=eq.${encodeURIComponent(nick)}`,{headers:hdr()});
     const old=await r.json();
-    if(!old.length || sc>old[0].score){
-      if(old.length){
-        await fetch(`${SB_URL}/rest/v1/scores?name=eq.${encodeURIComponent(n)}`,{method:'DELETE',headers:hdr()});
-      }
-      await fetch(`${SB_URL}/rest/v1/scores`,{
-        method:'POST',headers:hdr(),
-        body:JSON.stringify({name:n,score:sc,time:sec.toFixed(1)})
-      });
+    if(!old.length||sc>old[0].score){
+      if(old.length)await fetch(`${SB_URL}/rest/v1/scores?name=eq.${encodeURIComponent(nick)}`,{method:'DELETE',headers:hdr()});
+      await fetch(`${SB_URL}/rest/v1/scores`,{method:'POST',headers:hdr(),body:JSON.stringify({name:nick,score:sc,time:sec.toFixed(1)})});
     }
     loadData();
   }catch(e){}
@@ -180,135 +180,117 @@ async function pushScore(sc,sec){
 async function sendMsg(e){
   e.preventDefault();
   const inp=document.getElementById('cinp'),txt=inp.value.trim();
-  if(!txt)return;inp.value='';
+  if(!txt||!nick)return;inp.value='';
   const tm=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
   try{
-    await fetch(`${SB_URL}/rest/v1/chat`,{
-      method:'POST',headers:hdr(),
-      body:JSON.stringify({name:getNick(),text:txt,time:tm})
-    });
+    await fetch(`${SB_URL}/rest/v1/chat`,{method:'POST',headers:hdr(),body:JSON.stringify({name:nick,text:txt,time:tm})});
     loadData();
   }catch(e){}
 }
+
 async function loadData(){
   const lb=document.getElementById('lb');
   try{
     const [sr,cr]=await Promise.all([
       fetch(`${SB_URL}/rest/v1/scores?select=*&order=score.desc&limit=10`,{headers:hdr()}),
-      fetch(`${SB_URL}/rest/v1/chat?select=*&order=id.desc&limit=30`,{headers:hdr()})
+      fetch(`${SB_URL}/rest/v1/chat?select=*&order=id.desc&limit=25`,{headers:hdr()})
     ]);
-    if(!sr.ok){
-      const err=await sr.text();
-      lb.innerHTML=`<li class="lb-item">Ошибка БД (${sr.status}): ${err.slice(0,55)}</li>`;
-      return;
-    }
+    if(!sr.ok){lb.innerHTML=`<li class="lb-i">Ошибка БД (${sr.status})</li>`;return}
     const sd=await sr.json(),cd=await cr.json();
-    if(sd&&sd.length){
-      lb.innerHTML=sd.map((u,i)=>`<li class="lb-item ${i===0?'top1':''}"><span>#${i+1} ${u.name}</span><span>${u.score} (${u.time}с)</span></li>`).join('');
-    }else lb.innerHTML='<li class="lb-item">Пока нет рекордов — стань первым!</li>';
-
+    lb.innerHTML=sd.length?sd.map((u,i)=>`<li class="lb-i ${i===0?'t1':''}"><span>#${i+1} ${u.name}</span><span>${u.score} (${u.time}с)</span></li>`).join(''):'<li class="lb-i">Рекордов пока нет</li>';
     const cb=document.getElementById('cbox');
-    if(cd&&cd.length){
-      const atBot=cb.scrollTop+cb.clientHeight>=cb.scrollHeight-20;
+    if(cd.length){
+      const bot=cb.scrollTop+cb.clientHeight>=cb.scrollHeight-20;
       cb.innerHTML=cd.reverse().map(m=>`<div class="msg"><b>${m.name}:</b> ${m.text.replace(/</g,'&lt;')}<i>${m.time||''}</i></div>`).join('');
-      if(atBot)cb.scrollTop=cb.scrollHeight;
+      if(bot)cb.scrollTop=cb.scrollHeight;
     }
-  }catch(e){
-    lb.innerHTML=`<li class="lb-item">Нет связи (запусти Live Server)</li>`;
-  }
+  }catch(e){lb.innerHTML='<li class="lb-i">Нет связи с БД</li>'}
 }
 loadData();setInterval(loadData,3500);
 
-let p={x:360,y:220,r:14,cd:0},tx=360,ty=220,keys={},hooks=[],suns=[],runes=[],raf=0,last=0,waitMove=0;
-function beginActive(){if(waitMove){waitMove=0;t0=performance.now();last=t0}}
-
+let p={x:300,y:190,r:13,cd:0},tx=300,ty=190,keys={},hooks=[],suns=[],runes=[],raf=0,last=0;
+function begin(){if(waitMove){waitMove=0;t0=performance.now();last=t0}}
 onkeydown=e=>{
   if(document.activeElement.tagName==='INPUT')return;
-  if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){
-    keys[e.code]=1;if(run&&waitMove)beginActive();
-  }
+  if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){keys[e.code]=1;if(run&&waitMove)begin()}
   if(e.code==='Space'){e.preventDefault();if(run&&!waitMove)doBlink()}
 };
 onkeyup=e=>keys[e.code]=0;
-
-const setPos=e=>{
-  const r=cv.getBoundingClientRect(),pt=e.touches?e.touches[0]:e;
-  tx=(pt.clientX-r.left)*(720/r.width);ty=(pt.clientY-r.top)*(440/r.height);
-  if(run&&waitMove)beginActive();
-};
-cv.onmousedown=e=>{if(run)setPos(e)};
-cv.onmousemove=e=>{if(run&&!waitMove)setPos(e)};
-cv.ontouchstart=e=>{if(run){e.preventDefault();setPos(e)}};
-cv.ontouchmove=e=>{if(run){e.preventDefault();setPos(e)}};
+const setPos=e=>{const r=cv.getBoundingClientRect(),pt=e.touches?e.touches[0]:e;tx=(pt.clientX-r.left)*(600/r.width);ty=(pt.clientY-r.top)*(380/r.height);if(run&&waitMove)begin()};
+cv.onmousedown=e=>{if(run)setPos(e)};cv.onmousemove=e=>{if(run&&!waitMove)setPos(e)};
+cv.ontouchstart=e=>{if(run){e.preventDefault();setPos(e)}};cv.ontouchmove=e=>{if(run){e.preventDefault();setPos(e)}};
 
 function doBlink(){
   if(!run||waitMove||p.cd>0)return;
-  const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy)||1,dist=Math.min(135,d);
-  p.x=Math.max(18,Math.min(702,p.x+(dx/d)*dist));p.y=Math.max(18,Math.min(422,p.y+(dy/d)*dist));
+  const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy)||1,dist=Math.min(120,d);
+  p.x=Math.max(16,Math.min(584,p.x+(dx/d)*dist));p.y=Math.max(16,Math.min(364,p.y+(dy/d)*dist));
   tx=p.x;ty=p.y;p.cd=3.5;
 }
 function start(){
   if(!nick){document.getElementById('reg-ov').style.display='flex';return}
   document.getElementById('ov').style.display='none';
-  p={x:360,y:220,r:14,cd:0};tx=360;ty=220;hooks=[];suns=[];runes=[];score=0;
+  p={x:300,y:190,r:13,cd:0};tx=300;ty=190;hooks=[];suns=[];runes=[];score=0;
   document.getElementById('sc').innerText='0';document.getElementById('tm').innerText='0.0с';
   run=1;waitMove=1;last=performance.now();raf=requestAnimationFrame(loop);
 }
 function over(why,el){
   run=0;waitMove=0;cancelAnimationFrame(raf);
   if(score>best){best=score;localStorage.setItem('d2_dodge',best)}
-  document.getElementById('bs').innerText=best;
-  pushScore(score,el);
-  document.getElementById('ot').innerText='ТЕБЯ ПОЙМАЛИ!';
-  document.getElementById('od').innerText=`${why} | Очки: ${score} (${el.toFixed(1)}с)`;
-  document.getElementById('ov').style.display='flex';
+  document.getElementById('bs').innerText=best;pushScore(score,el);
+  let f=10;const cr=setInterval(()=>{
+    mn.classList.toggle('crash');
+    for(let k=0;k<4;k++){cx.fillStyle=['#ff0055','#00e5ff','#b429ff'][k%3];cx.fillRect(Math.random()*600,Math.random()*380,40+Math.random()*120,6+Math.random()*18)}
+    if(--f<=0){
+      clearInterval(cr);mn.classList.remove('crash');
+      document.getElementById('ot').innerText='ПОЙМАН';
+      document.getElementById('od').innerText=`${why} | ${score} очков (${el.toFixed(1)}с)`;
+      document.getElementById('ov').style.display='flex';
+    }
+  },45);
 }
 function loop(now){
   if(!run)return;
   const dt=(now-last)/1000;last=now;
-  cx.fillStyle='#090212';cx.fillRect(0,0,720,440);
-  cx.strokeStyle='rgba(180,41,255,.1)';
-  for(let i=0;i<720;i+=40){cx.beginPath();cx.moveTo(i,0);cx.lineTo(i,440);cx.stroke()}
-  for(let j=0;j<440;j+=40){cx.beginPath();cx.moveTo(0,j);cx.lineTo(720,j);cx.stroke()}
-
+  cx.fillStyle='#080110';cx.fillRect(0,0,600,380);
+  cx.strokeStyle='rgba(180,41,255,.09)';
+  for(let i=0;i<600;i+=40){cx.beginPath();cx.moveTo(i,0);cx.lineTo(i,380);cx.stroke()}
+  for(let j=0;j<380;j+=40){cx.beginPath();cx.moveTo(0,j);cx.lineTo(600,j);cx.stroke()}
   if(waitMove){
-    cx.fillStyle='#b429ff';cx.shadowColor='#d17aff';cx.shadowBlur=16;
-    cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();cx.shadowBlur=0;
-    cx.fillStyle='#fff';cx.font='bold 16px monospace';cx.textAlign='center';
-    cx.fillText('НАЖМИ WASD / СТРЕЛКИ ИЛИ КЛИКНИ ПО ПОЛЮ!',360,165);
+    cx.fillStyle='#b429ff';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
+    cx.fillStyle='#fff';cx.font='bold 14px monospace';cx.textAlign='center';
+    cx.fillText('НАЖМИ WASD / СТРЕЛКИ ИЛИ КЛИКНИ ПО ПОЛЮ',300,145);
     raf=requestAnimationFrame(loop);return;
   }
-
   const el=(now-t0)/1000,lvl=1+el*0.06;
   score=Math.floor(el*10)+runes.filter(r=>r.got).length*50;
   document.getElementById('sc').innerText=score;document.getElementById('tm').innerText=el.toFixed(1)+'с';
-  if(p.cd>0){p.cd=Math.max(0,p.cd-dt);blk.disabled=1;blk.innerText=`⚡ CD: ${p.cd.toFixed(1)}с`}
+  if(p.cd>0){p.cd=Math.max(0,p.cd-dt);blk.disabled=1;blk.innerText=`CD: ${p.cd.toFixed(1)}с`}
   else{blk.disabled=0;blk.innerText='⚡ BLINK [SPACE]'}
   let vx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),vy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
-  if(vx||vy){p.x+=vx*260*dt;p.y+=vy*260*dt;tx=p.x;ty=p.y}else{p.x+=(tx-p.x)*Math.min(1,dt*10);p.y+=(ty-p.y)*Math.min(1,dt*10)}
-  p.x=Math.max(16,Math.min(704,p.x));p.y=Math.max(16,Math.min(424,p.y));
+  if(vx||vy){p.x+=vx*250*dt;p.y+=vy*250*dt;tx=p.x;ty=p.y}else{p.x+=(tx-p.x)*Math.min(1,dt*10);p.y+=(ty-p.y)*Math.min(1,dt*10)}
+  p.x=Math.max(15,Math.min(585,p.x));p.y=Math.max(15,Math.min(365,p.y));
   if(Math.random()<dt*1.3*lvl){
-    const s=Math.floor(Math.random()*4),sp=230+lvl*35;let x=0,y=0;
-    if(s===0){x=Math.random()*720;y=-10}if(s===1){x=730;y=Math.random()*440}
-    if(s===2){x=Math.random()*720;y=450}if(s===3){x=-10;y=Math.random()*440}
+    const s=Math.floor(Math.random()*4),sp=220+lvl*35;let x=0,y=0;
+    if(s===0){x=Math.random()*600;y=-10}if(s===1){x=610;y=Math.random()*380}
+    if(s===2){x=Math.random()*600;y=390}if(s===3){x=-10;y=Math.random()*380}
     const a=Math.atan2(p.y-y,p.x-x);hooks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp});
   }
-  if(Math.random()<dt*0.9*lvl)suns.push({x:40+Math.random()*640,y:40+Math.random()*360,t:1.35});
-  if(runes.filter(r=>!r.got).length<2&&Math.random()<dt*0.7)runes.push({x:40+Math.random()*640,y:40+Math.random()*360,got:0});
-  runes.forEach(r=>{if(r.got)return;cx.fillStyle='#ffd700';cx.beginPath();cx.arc(r.x,r.y,10,0,7);cx.fill();if(Math.hypot(p.x-r.x,p.y-r.y)<p.r+10)r.got=1});
+  if(Math.random()<dt*0.9*lvl)suns.push({x:35+Math.random()*530,y:35+Math.random()*310,t:1.35});
+  if(runes.filter(r=>!r.got).length<2&&Math.random()<dt*0.7)runes.push({x:35+Math.random()*530,y:35+Math.random()*310,got:0});
+  runes.forEach(r=>{if(r.got)return;cx.fillStyle='#ffd700';cx.beginPath();cx.arc(r.x,r.y,9,0,7);cx.fill();if(Math.hypot(p.x-r.x,p.y-r.y)<p.r+9)r.got=1});
   for(let i=suns.length-1;i>=0;i--){
-    const s=suns[i];s.t-=dt;cx.strokeStyle='#ff0055';cx.lineWidth=2;cx.beginPath();cx.arc(s.x,s.y,46,0,7);cx.stroke();
-    cx.fillStyle=`rgba(255,0,85,${0.15+(1.35-s.t)*0.25})`;cx.beginPath();cx.arc(s.x,s.y,46*(1-s.t/1.35),0,7);cx.fill();
-    if(s.t<=0){if(Math.hypot(p.x-s.x,p.y-s.y)<34)return over('Тебя сжёг Sun Strike!',el);suns.splice(i,1)}
+    const s=suns[i];s.t-=dt;cx.strokeStyle='#ff0055';cx.lineWidth=2;cx.beginPath();cx.arc(s.x,s.y,42,0,7);cx.stroke();
+    cx.fillStyle=`rgba(255,0,85,${0.15+(1.35-s.t)*0.25})`;cx.beginPath();cx.arc(s.x,s.y,42*(1-s.t/1.35),0,7);cx.fill();
+    if(s.t<=0){if(Math.hypot(p.x-s.x,p.y-s.y)<31)return over('Sun Strike',el);suns.splice(i,1)}
   }
   for(let i=hooks.length-1;i>=0;i--){
     const h=hooks[i];h.x+=h.vx*dt;h.y+=h.vy*dt;cx.strokeStyle='#00e5ff';cx.lineWidth=4;cx.beginPath();
     cx.moveTo(h.x-h.vx*0.06,h.y-h.vy*0.06);cx.lineTo(h.x,h.y);cx.stroke();
-    cx.fillStyle='#fff';cx.beginPath();cx.arc(h.x,h.y,6,0,7);cx.fill();
-    if(Math.hypot(p.x-h.x,p.y-h.y)<12)return over('Пудж поймал тебя на хук!',el);
-    if(h.x<-50||h.x>770||h.y<-50||h.y>490)hooks.splice(i,1);
+    cx.fillStyle='#fff';cx.beginPath();cx.arc(h.x,h.y,5,0,7);cx.fill();
+    if(Math.hypot(p.x-h.x,p.y-h.y)<11)return over('Хук Пуджа',el);
+    if(h.x<-40||h.x>640||h.y<-40||h.y>420)hooks.splice(i,1);
   }
-  cx.fillStyle='#b429ff';cx.shadowColor='#d17aff';cx.shadowBlur=16;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();cx.shadowBlur=0;
+  cx.fillStyle='#b429ff';cx.shadowColor='#d17aff';cx.shadowBlur=14;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();cx.shadowBlur=0;
   raf=requestAnimationFrame(loop);
 }
 </script>
